@@ -1,10 +1,10 @@
-const CACHE="reflorestar-mx8abgzk";const ARQ=["./","index.html","manifest.webmanifest","logo.png","simbolo-96.png","icone-192.png","icone-512.png","capa-relatorio.jpg"];
+const CACHE="reflorestar-mxb2nogk";const ARQ=["./","index.html","manifest.webmanifest","logo.png","simbolo-96.png","icone-192.png","icone-512.png","capa-relatorio.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const doCache=q=>caches.match(q,{ignoreSearch:true}).then(r=>r||(q.mode==="navigate"?caches.match("index.html"):undefined));
 self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET"||new URL(q.url).origin!==location.origin)return;
 const html=r=>(r.headers.get("content-type")||"").includes("html");
-const guardar=(q,r)=>{const c=r.clone();return(html(r)?r.clone().text().then(t=>t.includes("<title>Reflorestar Renova</title>")):Promise.resolve(true)).then(ok=>ok&&caches.open(CACHE).then(x=>x.put(q,c))).catch(()=>{})};
+const guardar=(q,r)=>{const c=r.clone();return(html(r)?r.clone().text().then(t=>/<title>Refloresta?r? Renova<\/title>/.test(t)):Promise.resolve(true)).then(ok=>ok&&caches.open(CACHE).then(x=>x.put(q,c))).catch(()=>{})};
 const rede=fetch(q).then(r=>{if(r.ok&&r.type==="basic")return guardar(q,r).then(()=>r);return r});
 e.waitUntil(rede.catch(()=>{}));
 e.respondWith(new Promise(ok=>{let feito=false;const fim=r=>{if(!feito&&r){feito=true;ok(r)}};const usarCache=()=>doCache(q).then(r=>{if(r)fim(r);return r});
